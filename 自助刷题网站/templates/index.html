@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自助题库 - 刷题中心</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <h1>自助题库</h1>
+            <nav class="nav" id="nav">
+                <button class="nav-btn active" data-tab="home">首页</button>
+                <button class="nav-btn" data-tab="banks">题库</button>
+                <button class="nav-btn" data-tab="quiz" style="display:none" id="nav-quiz">刷题</button>
+                <button class="nav-btn" data-tab="errors">错题本</button>
+                <button class="nav-btn" data-tab="settings">设置</button>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Home Tab -->
+            <section class="tab active" id="tab-home">
+                <div class="card upload-card">
+                    <h2>上传题库</h2>
+                    <p class="subtitle">支持 .txt / .md / .docx 格式，AI 将自动解析题目和选项</p>
+                    <div class="upload-area" id="upload-area">
+                        <div class="upload-icon"></div>
+                        <p>拖拽文件到此处，或 <span class="link">点击选择文件</span></p>
+                        <input type="file" id="file-input" accept=".txt,.md,.docx" hidden>
+                    </div>
+                    <div class="upload-info" id="upload-info" style="display:none">
+                        <span class="file-name" id="file-name"></span>
+                        <button class="btn btn-sm btn-outline" id="btn-clear-file">✕</button>
+                    </div>
+                    <div class="form-group">
+                        <label for="bank-name">题库名称（可选）</label>
+                        <input type="text" id="bank-name" class="input" placeholder="留空则使用文件名">
+                    </div>
+                    <button class="btn btn-primary btn-full" id="btn-parse" disabled>
+                        开始 AI 解析
+                    </button>
+                    <div class="progress" id="parse-progress" style="display:none">
+                        <div class="spinner"></div>
+                        <span>AI 正在解析题库中，请稍候...</span>
+                    </div>
+                    <div class="parse-result" id="parse-result" style="display:none"></div>
+                </div>
+
+                <div class="card preview-card" id="preview-card" style="display:none">
+                    <h3>解析结果预览</h3>
+                    <div id="preview-content"></div>
+                </div>
+            </section>
+
+            <!-- Banks Tab -->
+            <section class="tab" id="tab-banks">
+                <div class="card">
+                    <h2>我的题库</h2>
+                    <div class="bank-list" id="bank-list">
+                        <p class="empty">暂无题库，去首页上传吧！</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Tab -->
+            <section class="tab" id="tab-quiz">
+                <div class="card quiz-card">
+                    <div class="quiz-header">
+                        <div class="quiz-info">
+                            <span class="quiz-mode" id="quiz-mode-label"></span>
+                            <span class="quiz-progress" id="quiz-progress"></span>
+                        </div>
+                        <div class="quiz-timer" id="quiz-timer">00:00</div>
+                        <div id="quiz-header-right"></div>
+                    </div>
+                    <div class="quiz-body" id="quiz-body">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Result Modal -->
+            <div class="modal-overlay" id="result-modal" style="display:none">
+                <div class="modal">
+                    <h2>答题结果</h2>
+                    <div class="result-stats" id="result-stats"></div>
+                    <button class="btn btn-primary" style="width:100%;margin-bottom:12px" id="btn-close-result">返回首页</button>
+                    <div class="result-details" id="result-details"></div>
+                </div>
+            </div>
+
+            <!-- Errors Tab -->
+            <section class="tab" id="tab-errors">
+                <div class="card">
+                    <h2>错题本</h2>
+                    <div class="error-list" id="error-list">
+                        <p class="empty">暂无错题记录，去刷题吧！</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Tab -->
+            <section class="tab" id="tab-settings">
+                <div class="card">
+                    <h2>设置</h2>
+                    <div class="form-group">
+                        <label for="api-key">DeepSeek API Key</label>
+                        <input type="password" id="api-key" class="input" placeholder="sk-...">
+                        <p class="hint">密钥仅保存在本地 .env 文件中</p>
+                    </div>
+                    <button class="btn btn-primary" id="btn-save-config">保存设置</button>
+                    <div class="config-status" id="config-status"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+
+    <!-- Custom Dialog -->
+    <div class="dialog-overlay" id="custom-dialog" style="display:none">
+        <div class="dialog-box">
+            <p class="dialog-msg" id="dialog-msg"></p>
+            <div class="dialog-btns" id="dialog-btns"></div>
+        </div>
+    </div>
+</body>
+</html>
